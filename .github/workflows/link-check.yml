@@ -1,0 +1,36 @@
+name: Link check
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - README.md
+      - .github/workflows/link-check.yml
+  schedule:
+    - cron: "0 4 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check profile and portfolio links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --verbose --no-progress
+            --accept 200,206,429
+            --exclude 'linkedin.com'
+            --exclude 'x.com'
+            --exclude 'twitter.com'
+            README.md
+            https://nelscore.github.io
+            https://nelscore.github.io/work/novamart.html
+            https://nelscore.github.io/work/olist.html
+            https://nelscore.github.io/work/subsight.html
+          fail: true
